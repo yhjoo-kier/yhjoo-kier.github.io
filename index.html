@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Younghwan Joo &middot; Codesign of Energy Systems</title>
-  <meta name="description" content="Younghwan Joo, Senior Researcher at KIER and Associate Professor at UST. Codesign of energy systems: equipment geometry, operating policy, and physics-based digital twins treated as one coupled problem.">
+  <meta name="description" content="Younghwan Joo, Senior Researcher at KIER and Associate Professor at UST. Research on codesign of energy systems: equipment design, supervisory control, and physics-based digital twins.">
   <link rel="canonical" href="https://yhjoo-kier.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <meta property="og:site_name" content="Younghwan Joo">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Younghwan Joo · Codesign of Energy Systems">
-  <meta property="og:description" content="Senior Researcher at KIER and Associate Professor at UST. Codesign of energy systems: AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta property="og:description" content="Senior Researcher at KIER and Associate Professor at UST. Research in AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
   <meta property="og:url" content="https://yhjoo-kier.github.io/">
   <meta property="og:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Younghwan Joo · Codesign of Energy Systems">
-  <meta name="twitter:description" content="Senior Researcher at KIER and Associate Professor at UST. Codesign of energy systems: equipment geometry, operating policy, and physics-based digital twins.">
+  <meta name="twitter:description" content="Senior Researcher at KIER and Associate Professor at UST. Research in AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
   <meta name="twitter:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,7 @@
     <p class="hero-role">Senior Researcher &middot; Associate Professor</p>
     <p class="hero-affiliation">
       Korea Institute of Energy Research (KIER) &middot;
-      University of Science &amp; Technology (UST). B.S., M.S., Ph.D. in
+      University of Science &amp; Technology (UST). B.S., M.S., and Ph.D. in
       Mechanical Engineering, KAIST.
     </p>
     <p class="hero-tag">Codesign of energy systems</p>
@@ -64,28 +64,27 @@
       <div class="block-label"><span class="num">01</span>Philosophy</div>
       <div>
         <p class="lede">
-          Most research optimizes either how a system is built or how it is
-          operated, using a separate model for each. My work treats all three
-          together: equipment geometry, operating policy, and the
-          physics-based digital twin that connects them, formulated as a
-          single coupled problem. I call this <strong>Codesign</strong>.
+          Equipment design and plant operation are usually optimized
+          separately, each with its own model. My research takes a codesign
+          approach, treating equipment geometry, operating policy, and the
+          physics-based digital twin that connects them as a single coupled
+          problem.
         </p>
         <p>
-          A heat exchanger optimized for nominal load rarely operates at
-          nominal load. A control policy tuned for an existing plant rarely
-          uses the plant&rsquo;s physical degrees of freedom. A simulation
-          that captures one of those aspects without the other provides
-          incomplete guidance to both design and operations teams. Treating
-          equipment design, supervisory control, and modeling separately
-          leaves much of the achievable energy savings unrealized.
+          A heat exchanger sized for nominal load often runs far from its
+          design point, and a controller tuned for an existing plant is
+          constrained by hardware choices made earlier. Models that represent
+          only equipment geometry or only plant operation cannot evaluate
+          design and control changes on the same physical basis, which limits
+          the energy performance achievable by either side alone.
         </p>
         <p>
-          This research program organizes that coupled view into three areas:
-          AI-driven industrial energy control, codesign of thermal-fluid
-          systems, and AI / ML for engineering simulation.
+          My work covers three connected areas: AI-driven industrial energy
+          control, codesign of thermal-fluid systems, and AI / ML for
+          engineering simulation.
         </p>
         <div class="btn-row">
-          <a class="btn" href="/research/">Read the long form</a>
+          <a class="btn" href="/research/">Research overview</a>
           <a class="btn btn-ghost" href="/publications/">Publications</a>
           <a class="btn btn-ghost" href="mailto:yhjoo@kier.re.kr">Contact</a>
         </div>
@@ -102,15 +101,14 @@
             <div>
               <h3>AI-driven industrial energy control</h3>
               <p>
-                Supervisory control of industrial energy systems progressing
-                from PID and MPC to LLM-based AI agents. Agents read plant
-                documentation, interpret sensor streams, and command equipment
-                through a domain ontology and TCP / UDP interfaces to the PLC,
-                validated against a physics-based digital twin before
-                deployment. This work is grounded in process-scale modeling
-                and energy KPIs for energy-intensive manufacturing operations
-                including battery electrode drying, industrial HVAC, and steel
-                casting.
+                Supervisory control of industrial energy systems spans PID,
+                model-predictive control (MPC), and LLM-based agents. Using a
+                domain ontology and TCP / UDP interfaces to plant PLCs, an
+                agent reads plant documentation, monitors sensor data, and
+                sends operating commands that are validated against a
+                physics-based digital twin before deployment. Process-scale
+                energy models and energy KPIs support this work across
+                battery electrode drying, industrial HVAC, and steel casting.
               </p>
             </div>
           </li>
@@ -118,14 +116,15 @@
             <div>
               <h3>Codesign of thermal-fluid systems</h3>
               <p>
-                Joint design and operation of thermal-fluid equipment and
-                plants across component and system scales. Topology
+                Thermal-fluid hardware design and plant operation are studied
+                together across component and system scales. Topology
                 optimization of heat sinks, heat exchangers, and thermal
-                insulators (advanced primarily through student supervision) is
-                paired with field-calibrated physics-based digital twins in
-                Simulink, Modelica, CFD-derived reduced-order models, and
-                multiscale couplings so hardware geometry and supervisory
-                policy can be evaluated together.
+                insulators, conducted primarily through student supervision,
+                is combined with field-calibrated, physics-based digital twins
+                built with Simulink, Modelica, CFD-derived reduced-order
+                models, and multiscale process couplings. This allows
+                equipment geometry and supervisory policy to be evaluated
+                together.
               </p>
             </div>
           </li>
@@ -133,13 +132,14 @@
             <div>
               <h3>AI / ML for engineering simulation</h3>
               <p>
-                Machine-learning methods that accelerate or replace
-                conventional multi-physics simulations: graph neural networks
-                for solver convergence acceleration on unstructured meshes,
-                deep-learned finite elements, surrogate models, and deep
-                reinforcement learning for design optimization. These methods
-                provide the computational efficiency required to keep design
-                and control optimization loops tractable.
+                Machine-learning methods are developed to accelerate or
+                replace conventional multi-physics simulations. Current topics
+                include graph neural networks for solver convergence
+                acceleration on unstructured meshes, deep-learned finite
+                elements, surrogate models, and deep reinforcement learning
+                for design optimization. By reducing simulation cost, these
+                methods keep iterative design and control optimization loops
+                tractable.
               </p>
             </div>
           </li>
