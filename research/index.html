@@ -4,7 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research &middot; Younghwan Joo</title>
-  <meta name="description" content="Research on industrial energy efficiency, AI-driven control of manufacturing systems, and Codesign of thermal-fluid equipment.">
+  <meta name="description" content="Codesign of energy systems: AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <link rel="canonical" href="https://yhjoo-kier.github.io/research/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <meta property="og:site_name" content="Younghwan Joo">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research · Younghwan Joo">
+  <meta property="og:description" content="Codesign of energy systems across three research areas: AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta property="og:url" content="https://yhjoo-kier.github.io/research/">
+  <meta property="og:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research · Younghwan Joo">
+  <meta name="twitter:description" content="Codesign of energy systems across three research areas: AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta name="twitter:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,13 +59,13 @@
       <div>
         <p class="lede">
           Most research optimizes either how a system is built or how it is
-          operated &mdash; rarely both at once. My research is organized around
-          a different premise: that equipment design and operational control
-          are a coupled problem, and solving them together yields outcomes
-          neither can achieve alone. I call this philosophy
-          <strong>Codesign</strong>. It runs through all three research tracks
-          below &mdash; from topology-optimized hardware, to the simulations
-          that evaluate it, to the AI agents that operate it in the field.
+          operated, using a separate model for each. My research treats
+          equipment geometry, operating policy, and the physics-based digital
+          twin that connects them as a single coupled problem. I call this
+          approach <strong>Codesign</strong>. It organizes the three research
+          areas below: supervisory control for industrial energy systems,
+          joint design and modeling of thermal-fluid systems, and
+          machine-learning methods that accelerate engineering simulations.
         </p>
       </div>
     </div>
@@ -58,17 +73,17 @@
 
   <section class="block">
     <div class="block-grid">
-      <div class="block-label"><span class="num">02</span>Area 01 &mdash; AI-driven industrial energy control</div>
+      <div class="block-label"><span class="num">02</span>Area 01 &middot; Control</div>
       <div>
         <h2>AI-driven industrial energy control</h2>
         <p>
           The active direction of the program. Industrial facilities
           (manufacturing lines, battery dry rooms, large HVAC plants) run
-          today on a hierarchy of low-level controllers and rule books that
-          compensate for design choices locked in years earlier. The work
-          climbs that hierarchy: <strong>PID &rarr; MPC &rarr; LLM-based AI
-          agents</strong>, with each rung buying something the rung below it
-          could not represent.
+          today on low-level controllers and fixed rule sets that compensate
+          for design choices made years earlier. This work progresses across
+          three control levels: <strong>PID &rarr; MPC &rarr; LLM-based AI
+          agents</strong>, where each level adds capabilities that the lower
+          level cannot represent.
         </p>
 
         <div class="ladder">
@@ -76,53 +91,53 @@
             <p class="rung-tag">Step 01 &middot; Reactive</p>
             <h3 class="rung-name">PID</h3>
             <p>
-              Cheap, robust, ubiquitous on the plant floor. No anticipation,
-              no explicit constraints, but every operator already trusts it.
-              The realistic baseline.
+              Low-cost, reliable, and standard on the plant floor. It offers
+              no anticipation or explicit constraint handling, but operators
+              already trust it, making it the practical baseline.
             </p>
           </div>
           <div class="rung rung-2">
             <p class="rung-tag">Step 02 &middot; Predictive</p>
             <h3 class="rung-name">MPC</h3>
             <p>
-              Model-predictive control buys anticipation and explicit
-              constraint handling. Performance is bounded by model fidelity;
-              for a desiccant-rotor HVAC calibrated against field data, this
-              rung delivered roughly 20% energy savings in our digital-twin
-              study.
+              Model-predictive control adds anticipation and explicit
+              constraint handling. Performance depends on model fidelity; for
+              a desiccant-rotor HVAC system calibrated against field data, MPC
+              delivered roughly 20% energy savings in our digital-twin study.
             </p>
           </div>
           <div class="rung rung-3">
             <p class="rung-tag">Step 03 &middot; Reasoning</p>
             <h3 class="rung-name">AI agent</h3>
             <p>
-              An LLM-based agent reads plant documentation, reasons over
-              heterogeneous signals, and orchestrates the rungs below. Hard
-              constraints stay in the lower control layers; the agent handles
-              the supervisory decisions that previously required an
-              experienced engineer.
+              An LLM-based agent reads plant documentation, interprets
+              heterogeneous sensor streams, and coordinates the lower control
+              layers. Hard physical constraints remain in the lower layers,
+              while the agent handles supervisory decisions that previously
+              required an experienced engineer.
             </p>
           </div>
         </div>
 
         <p>
-          The engineering challenge of the area is connecting large language
+          The engineering challenge of this area is connecting large language
           models to physical PLC infrastructure. A <strong>domain ontology</strong>
-          gives the agent a vocabulary for the plant&rsquo;s equipment,
+          gives the agent a structured vocabulary for plant equipment,
           signals, and constraints. A thin layer of <strong>real-time
-          communication protocols (TCP / UDP)</strong> lets the agent observe
-          and command the PLCs that move the actuators. The result is
-          auditable, constraint-aware supervisory control on a real production
-          line, not a chatbot reading historian data.
+          communication protocols (TCP / UDP)</strong> allows the agent to
+          observe and command the PLCs that drive the actuators. The objective
+          is auditable, constraint-aware supervisory control on a real
+          production line, rather than a chatbot querying historian data.
         </p>
 
         <p>
-          Underneath the agent sits the energy-efficiency work it depends on:
+          This supervisory layer relies on process-scale energy analysis:
           measurement-driven simulations of energy-intensive manufacturing
           processes (battery electrode drying, steel casting, industrial HVAC)
-          and energy-based key performance indicators that put process designs
-          and operating strategies on the same axis. Without this layer, the
-          agent has nothing honest to optimize against.
+          and energy-based key performance indicators that allow process
+          designs and operating strategies to be compared on a common basis.
+          Without these models and metrics, supervisory optimization has no
+          reliable physical reference.
         </p>
 
         <p class="muted">
@@ -137,41 +152,41 @@
 
   <section class="block">
     <div class="block-grid">
-      <div class="block-label"><span class="num">03</span>Area 02 &mdash; Codesign of thermal-fluid systems</div>
+      <div class="block-label"><span class="num">03</span>Area 02 &middot; Thermal-Fluid</div>
       <div>
         <h2>Codesign of thermal-fluid systems</h2>
         <p>
-          Hardware-side work: design and operation of thermal-fluid systems at
-          component and plant scale. <strong>Topology optimization</strong>
-          generates non-intuitive geometries for heat sinks, heat exchangers,
-          and thermal insulators under multi-physics constraints (natural and
-          forced convection, conjugate heat transfer, thermal&ndash;structural
-          coupling). This line of work is <strong>ongoing and now advanced
-          primarily through student supervision</strong>; current explorations
-          include aerogel heat sinks, dual-fluid printed-circuit heat
-          exchangers, and thermoelectric modules with phase-change buffers,
-          all graduate-student led.
+          Hardware-side work focuses on the design and operation of
+          thermal-fluid systems at component and plant scales.
+          <strong>Topology optimization</strong> generates non-intuitive
+          geometries for heat sinks, heat exchangers, and thermal insulators
+          under multi-physics constraints (natural and forced convection,
+          conjugate heat transfer, thermal&ndash;structural coupling). This
+          line of work is <strong>ongoing and now advanced primarily through
+          student supervision</strong>; current topics include aerogel heat
+          sinks, dual-fluid printed-circuit heat exchangers, and
+          thermoelectric modules with phase-change buffers.
         </p>
 
         <p>
-          The aim is the geometry coupled with the operating policy that will
-          run it, not the geometry alone. A <strong>physics-based digital
-          twin</strong> of the target plant sits between hardware and control:
-          Simulink and Modelica plant models, CFD-derived reduced-order
-          models, multiscale process couplings, all calibrated against field
-          measurements. The twin has to respond honestly to a change in
-          geometry and a change in supervisory policy, so a hardware revision
-          and a control revision can be argued on the same evidence. The
-          desiccant-rotor twin and the multiscale electrode-drying model are
-          the current examples.
+          The aim is to pair equipment geometry with the operating policy that
+          will run it, rather than optimizing geometry alone. A
+          <strong>physics-based digital twin</strong> of the target plant
+          links hardware and control: Simulink and Modelica plant models,
+          CFD-derived reduced-order models, and multiscale process couplings,
+          calibrated against field measurements. The twin must respond
+          accurately to changes in both geometry and supervisory policy, so
+          hardware revisions and control revisions can be evaluated on the
+          same basis. The desiccant-rotor HVAC twin and the multiscale
+          electrode-drying model are current examples.
         </p>
 
         <p>
-          On the runway: codesign of electrode-drying lines, where the
-          transient model-switching in the twin drives both dryer-zone
-          redesign and the drying-schedule controller; topology-optimized
+          Current directions include codesign of electrode-drying lines, where
+          transient model switching in the twin informs both dryer-zone
+          redesign and the drying-schedule controller, and topology-optimized
           heat exchangers whose channel layout is conditioned on the
-          supervisory policy that will run them.
+          supervisory policy that will operate them.
         </p>
 
         <p class="muted">
@@ -186,7 +201,7 @@
 
   <section class="block">
     <div class="block-grid">
-      <div class="block-label"><span class="num">04</span>Area 03 &mdash; AI / ML for engineering simulation</div>
+      <div class="block-label"><span class="num">04</span>Area 03 &middot; AI / ML</div>
       <div>
         <h2>AI / ML for engineering simulation</h2>
         <p>
@@ -199,13 +214,14 @@
           learning</strong> agents that explore large design spaces. The
           ongoing focus is on methods that generalize across geometries and
           boundary conditions, so the design and control loops above can run
-          at a budget that first-principles solvers cannot deliver.
+          within computational budgets that direct first-principles solvers
+          cannot meet.
         </p>
         <p>
-          This area is the methodological supply line for the other two: the
-          cheap surrogates the topology-optimization and control loops consume,
-          and the convergence-acceleration machinery that makes those inner
-          loops tractable.
+          This area provides the computational methods used by the other two:
+          fast surrogates for topology-optimization and control loops, and
+          convergence-acceleration schemes that make iterative design solves
+          tractable.
         </p>
 
         <p class="muted">
