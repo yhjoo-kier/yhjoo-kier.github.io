@@ -675,6 +675,7 @@ section.block:first-of-type { border-top: 0; padding-top: 0; }
   color: var(--text-strong);
 }
 .cv-org { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.cv-note { margin: 6px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
 @media (max-width: 720px) {
   .cv-entry { grid-template-columns: 1fr; gap: 4px; }
   .cv-date { padding-top: 0; }
