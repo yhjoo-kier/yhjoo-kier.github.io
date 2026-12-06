@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research &middot; Younghwan Joo</title>
-  <meta name="description" content="Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid topology optimization and digital twins, and neural operators for engineering simulation.">
+  <meta name="description" content="Research on codesign of energy systems: industrial energy efficiency and AI supervisory control, codesign of thermal-fluid systems, and neural operators for engineering simulation.">
   <link rel="canonical" href="https://yhjoo-kier.github.io/research/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <meta property="og:site_name" content="Younghwan Joo">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research · Younghwan Joo">
-  <meta property="og:description" content="Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid topology optimization and digital twins, and neural operators for engineering simulation.">
+  <meta property="og:description" content="Research on codesign of energy systems: industrial energy efficiency and AI supervisory control, codesign of thermal-fluid systems, and neural operators for engineering simulation.">
   <meta property="og:url" content="https://yhjoo-kier.github.io/research/">
   <meta property="og:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Research · Younghwan Joo">
-  <meta name="twitter:description" content="Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid topology optimization and digital twins, and neural operators for engineering simulation.">
+  <meta name="twitter:description" content="Research on codesign of energy systems: industrial energy efficiency and AI supervisory control, codesign of thermal-fluid systems, and neural operators for engineering simulation.">
   <meta name="twitter:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@
   <header class="page-header">
     <p class="eyebrow"><span class="num">02</span>Research</p>
     <h1 class="page-title">Codesign of Energy Systems</h1>
-    <p class="page-subtitle">Industrial energy control, thermal-fluid systems, and engineering simulation.</p>
+    <p class="page-subtitle">Industrial energy efficiency and control, thermal-fluid codesign, and engineering simulation.</p>
   </header>
 
   <section class="block">
@@ -62,8 +62,8 @@
           are optimized separately using different models. My research takes a
           codesign approach that treats equipment geometry, operating policy,
           and the physics-based digital twin connecting them as a single
-          coupled problem. The three sections below cover supervisory control
-          of industrial energy systems, joint design and modeling of
+          coupled problem. The three sections below cover industrial energy
+          efficiency and AI supervisory control, joint design and modeling of
           thermal-fluid systems, and machine-learning methods for engineering
           simulation.
         </p>
@@ -73,19 +73,31 @@
 
   <section class="block">
     <div class="block-grid">
-      <div class="block-label"><span class="num">02</span>Area 01 &middot; Control</div>
+      <div class="block-label"><span class="num">02</span>Area 01 &middot; Energy &amp; Control</div>
       <div>
-        <h2>AI-driven industrial energy control</h2>
+        <h2>Industrial energy efficiency and AI supervisory control</h2>
         <p>
-          This is the primary focus of my current research. Most industrial
-          facilities, including manufacturing lines, battery dry rooms, and
-          large HVAC plants, still rely on low-level programmable logic
-          controllers (PLCs) and fixed operating rules built around legacy
-          hardware. To bring supervisory reasoning to live equipment without
-          compromising safety, this work separates plant operation into three
-          layers: execution and protection on the plant floor, physics-based
-          verification and domain knowledge in the middle, and LLM-based
-          supervisory control at the top.
+          This is the primary focus of my current research. Improving energy
+          efficiency in manufacturing plants requires models that connect
+          process physics, energy consumption, and product quality. Current
+          work centers on battery manufacturing, including multiscale modeling
+          of multizone coater-oven electrode drying, state-dependent transient
+          model switching, physical modeling of drying-induced binder
+          migration, and desiccant-based low-humidity dry-room air
+          conditioning, alongside measurement-driven energy simulations and
+          energy-based key performance indicators for steel casting.
+        </p>
+
+        <p>
+          Translating process understanding into daily plant operation
+          requires supervisory control that respects live equipment
+          constraints. Most industrial facilities still rely on low-level
+          programmable logic controllers (PLCs) and fixed operating rules
+          built around legacy hardware. To bring supervisory reasoning to
+          physical plants without compromising safety, this work separates
+          plant operation into three layers: execution and protection on the
+          plant floor, physics-based verification and domain knowledge in the
+          middle, and LLM-based supervisory control at the top.
         </p>
 
         <div class="ladder">
@@ -136,22 +148,13 @@
           twins from declarative topology specifications.
         </p>
 
-        <p>
-          Supervisory control also depends on process-scale energy analysis.
-          Measurement-driven simulations of energy-intensive manufacturing
-          processes, including battery electrode drying, steel casting, and
-          industrial HVAC, along with energy-based key performance indicators,
-          provide a consistent physical reference for comparing process
-          designs and operating strategies.
-        </p>
-
         <p class="muted">
-          <strong>Keywords:</strong> LLM supervisory agents &middot;
+          <strong>Keywords:</strong> battery electrode drying &middot; binder
+          migration &middot; low-humidity dry rooms &middot; steel casting
+          &middot; energy KPIs &middot; LLM supervisory agents &middot;
           deterministic safety guard &middot; domain ontology &middot;
           physics-based digital twin &middot; declarative specifications
-          &middot; PID-FF &middot; PLC &middot; TCP / UDP &middot; HILS
-          &middot; low-humidity HVAC &middot; electrode drying &middot; energy
-          KPIs.
+          &middot; PID-FF &middot; PLC &middot; HILS.
         </p>
       </div>
     </div>
@@ -163,11 +166,11 @@
       <div>
         <h2>Codesign of thermal-fluid systems</h2>
         <p>
-          Work on thermal-fluid systems spans both component design and
-          plant-level operation. At the component level, topology optimization
-          is used to design heat sinks, heat exchangers, and thermal
-          insulators under multi-physics constraints including natural and
-          forced convection, conjugate heat transfer, and
+          Work on thermal-fluid systems integrates component design with
+          system-level thermal operation. At the component level, topology
+          optimization is used to design heat sinks, heat exchangers, and
+          thermal insulators under multi-physics constraints including natural
+          and forced convection, conjugate heat transfer, and
           thermal&ndash;structural coupling. Alongside earlier studies on
           aerogel heat sinks, dual-fluid printed-circuit heat exchangers, and
           thermoelectric modules with phase-change buffers, current work uses
@@ -180,34 +183,26 @@
         </p>
 
         <p>
-          At the plant level, equipment geometry is evaluated together with
-          the operating policy that runs it. Field-calibrated, hybrid
-          (gray-box) digital twins pair physics-based plant models in Simulink
-          and Modelica with CFD-derived reduced-order models, multiscale
-          process couplings, and data-driven residual or level corrections.
-          Because these twins respond to changes in both hardware geometry and
-          supervisory policy, physical design modifications and control
-          updates can be compared on the same thermodynamic basis.
-          Applications include seasonal cold thermal energy storage with
-          separate-type heat pipes, desiccant-based industrial HVAC, and
-          multiscale battery electrode drying.
-        </p>
-
-        <p>
-          Ongoing codesign studies apply this formulation to electrode-drying
-          lines, where transient model switching supports joint dryer-zone
-          design and drying-schedule control, and to fabricated thermal-fluid
-          specimens tested on a hardware-in-the-loop simulation (HILS) loop so
-          that channel geometry and control policy are optimized and verified
-          together.
+          At the system level, thermal hardware design is evaluated alongside
+          its operating dynamics. In seasonal cold thermal energy storage,
+          separate-type heat pipe systems are modeled and optimized across
+          evaporator design, condenser heat transfer, and regional climatic
+          potential. For coupled hardware and control studies, field-calibrated
+          hybrid (gray-box) digital twins pair physics-based Simulink and
+          Modelica models with CFD-derived reduced-order models and
+          data-driven residual or level corrections. Ongoing codesign
+          experiments test fabricated thermal-fluid specimens on a
+          hardware-in-the-loop simulation (HILS) loop so that channel geometry
+          and control policy are optimized and verified together.
         </p>
 
         <p class="muted">
           <strong>Keywords:</strong> topology optimization &middot; FEniCSx /
           DOLFINx &middot; MMC &middot; OpenFOAM level-set &middot;
           antifouling surfaces &middot; REV air-cooled condensers &middot; GPU
-          boiling cold plates &middot; gray-box digital twin &middot; seasonal
-          cold thermal energy storage &middot; HILS codesign.
+          boiling cold plates &middot; seasonal cold thermal energy storage
+          &middot; separate-type heat pipes &middot; gray-box digital twin
+          &middot; HILS codesign.
         </p>
       </div>
     </div>

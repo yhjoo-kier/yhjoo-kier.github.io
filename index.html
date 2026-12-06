@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Younghwan Joo &middot; Codesign of Energy Systems</title>
-  <meta name="description" content="Younghwan Joo, Senior Researcher at KIER and Associate Professor at UST. Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid design, physics-based digital twins, and neural operators.">
+  <meta name="description" content="Younghwan Joo, Senior Researcher at KIER and Associate Professor at UST. Research on codesign of energy systems: industrial energy efficiency and AI supervisory control, thermal-fluid codesign, and neural operators.">
   <link rel="canonical" href="https://yhjoo-kier.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <meta property="og:site_name" content="Younghwan Joo">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Younghwan Joo · Codesign of Energy Systems">
-  <meta property="og:description" content="Senior Researcher at KIER and Associate Professor at UST. Research in AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta property="og:description" content="Senior Researcher at KIER and Associate Professor at UST. Research in industrial energy efficiency and AI supervisory control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
   <meta property="og:url" content="https://yhjoo-kier.github.io/">
   <meta property="og:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Younghwan Joo · Codesign of Energy Systems">
-  <meta name="twitter:description" content="Senior Researcher at KIER and Associate Professor at UST. Research in AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta name="twitter:description" content="Senior Researcher at KIER and Associate Professor at UST. Research in industrial energy efficiency and AI supervisory control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
   <meta name="twitter:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,9 +79,9 @@
           the energy performance achievable by either side alone.
         </p>
         <p>
-          My work covers three connected areas: AI-driven industrial energy
-          control, codesign of thermal-fluid systems, and AI / ML for
-          engineering simulation.
+          My work covers three connected areas: industrial energy efficiency
+          and AI supervisory control, codesign of thermal-fluid systems, and
+          AI / ML for engineering simulation.
         </p>
         <div class="btn-row">
           <a class="btn" href="/research/">Research overview</a>
@@ -99,21 +99,25 @@
         <ol class="tiers">
           <li>
             <div>
-              <h3>AI-driven industrial energy control</h3>
+              <h3>Industrial energy efficiency and AI supervisory control</h3>
               <p>
-                Supervisory control of industrial energy systems is organized
-                into three layers: field PLCs and PID loops (augmented with
-                feedforward and learned residual terms where needed) protected
-                by a deterministic safety guard, a field-calibrated
-                physics-based digital twin paired with a domain ontology for
-                pre-deployment what-if verification, and an LLM-based
-                supervisory agent. Using real-time TCP / UDP interfaces, the
-                agent reads plant documentation and sensor streams to propose
-                operating setpoints, verified on experimental low-humidity HVAC
-                and HILS thermal-fluid testbeds. Automated digital-twin
-                generation from declarative specifications, process-scale energy
-                models, and energy KPIs support applications across industrial
-                HVAC, battery electrode drying, and steel casting.
+                Energy-intensive industrial processes are studied through
+                multiscale physical modeling, energy KPIs, and quality-coupled
+                process optimization, with a focus on battery manufacturing
+                (multizone coater-oven electrode drying, state-dependent
+                transient model switching, drying-to-quality binder migration
+                physics, and low-humidity dry-room air conditioning) and steel
+                casting. To operate such facilities safely and efficiently on
+                live equipment, supervisory control is organized into three
+                layers: field PLCs and PID loops (with feedforward and learned
+                residual terms where needed) protected by a deterministic
+                safety guard, a field-calibrated physics-based digital twin
+                paired with a domain ontology for pre-deployment what-if
+                verification, and an LLM-based supervisory agent. Automated
+                digital-twin generation from declarative topology
+                specifications and verification on experimental low-humidity
+                HVAC and HILS thermal-fluid testbeds connect these models to
+                plant operation.
               </p>
             </div>
           </li>
@@ -121,19 +125,18 @@
             <div>
               <h3>Codesign of thermal-fluid systems</h3>
               <p>
-                Thermal-fluid hardware design and plant operation are studied
+                Thermal-fluid hardware design and operating policy are studied
                 together across component and system scales. Component topology
                 optimization uses open-source solvers (FEniCSx / DOLFINx moving
                 morphable components and OpenFOAM level-set methods) alongside
-                earlier heat-sink and heat-exchanger studies, targeting
-                antifouling heat-exchange surfaces, omnidirectional air-cooled
-                condensers, and GPU boiling cold plates. At the system scale,
-                hybrid (gray-box) digital twins combine physics-based Simulink
-                and Modelica models with CFD-derived reduced-order models and
-                residual or level corrections, so equipment geometry and
-                control policy can be evaluated together across seasonal cold
-                thermal energy storage, electrode drying, industrial HVAC, and
-                HILS test loops.
+                earlier heat-sink, heat-exchanger, and thermal-insulator
+                studies, targeting antifouling heat-exchange surfaces,
+                omnidirectional REV air-cooled condensers for natural cold
+                harvesting, and GPU boiling cold plates. System-level thermal
+                design covers separate-type heat pipe systems for seasonal cold
+                thermal energy storage, paired with hybrid (gray-box) digital
+                twins and HILS testing of fabricated specimens so channel
+                geometry and control policy are optimized together.
               </p>
             </div>
           </li>
