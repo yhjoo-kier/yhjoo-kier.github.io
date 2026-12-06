@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Younghwan Joo &middot; Codesign of Energy Systems</title>
-  <meta name="description" content="Younghwan Joo, Senior Researcher at KIER and Associate Professor at UST. Research on codesign of energy systems: equipment design, supervisory control, and physics-based digital twins.">
+  <meta name="description" content="Younghwan Joo, Senior Researcher at KIER and Associate Professor at UST. Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid design, physics-based digital twins, and neural operators.">
   <link rel="canonical" href="https://yhjoo-kier.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -101,14 +101,19 @@
             <div>
               <h3>AI-driven industrial energy control</h3>
               <p>
-                Supervisory control of industrial energy systems spans PID,
-                model-predictive control (MPC), and LLM-based agents. Using a
-                domain ontology and TCP / UDP interfaces to plant PLCs, an
-                agent reads plant documentation, monitors sensor data, and
-                sends operating commands that are validated against a
-                physics-based digital twin before deployment. Process-scale
-                energy models and energy KPIs support this work across
-                battery electrode drying, industrial HVAC, and steel casting.
+                Supervisory control of industrial energy systems is organized
+                into three layers: field PLCs and PID loops (augmented with
+                feedforward and learned residual terms where needed) protected
+                by a deterministic safety guard, a field-calibrated
+                physics-based digital twin paired with a domain ontology for
+                pre-deployment what-if verification, and an LLM-based
+                supervisory agent. Using real-time TCP / UDP interfaces, the
+                agent reads plant documentation and sensor streams to propose
+                operating setpoints, verified on experimental low-humidity HVAC
+                and HILS thermal-fluid testbeds. Automated digital-twin
+                generation from declarative specifications, process-scale energy
+                models, and energy KPIs support applications across industrial
+                HVAC, battery electrode drying, and steel casting.
               </p>
             </div>
           </li>
@@ -117,14 +122,18 @@
               <h3>Codesign of thermal-fluid systems</h3>
               <p>
                 Thermal-fluid hardware design and plant operation are studied
-                together across component and system scales. Topology
-                optimization of heat sinks, heat exchangers, and thermal
-                insulators, conducted primarily through student supervision,
-                is combined with field-calibrated, physics-based digital twins
-                built with Simulink, Modelica, CFD-derived reduced-order
-                models, and multiscale process couplings. This allows
-                equipment geometry and supervisory policy to be evaluated
-                together.
+                together across component and system scales. Component topology
+                optimization uses open-source solvers (FEniCSx / DOLFINx moving
+                morphable components and OpenFOAM level-set methods) alongside
+                earlier heat-sink and heat-exchanger studies, targeting
+                antifouling heat-exchange surfaces, omnidirectional air-cooled
+                condensers, and GPU boiling cold plates. At the system scale,
+                hybrid (gray-box) digital twins combine physics-based Simulink
+                and Modelica models with CFD-derived reduced-order models and
+                residual or level corrections, so equipment geometry and
+                control policy can be evaluated together across seasonal cold
+                thermal energy storage, electrode drying, industrial HVAC, and
+                HILS test loops.
               </p>
             </div>
           </li>
@@ -133,13 +142,16 @@
               <h3>AI / ML for engineering simulation</h3>
               <p>
                 Machine-learning methods are developed to accelerate or
-                replace conventional multi-physics simulations. Current topics
-                include graph neural networks for solver convergence
-                acceleration on unstructured meshes, deep-learned finite
-                elements, surrogate models, and deep reinforcement learning
-                for design optimization. By reducing simulation cost, these
-                methods keep iterative design and control optimization loops
-                tractable.
+                replace conventional multi-physics simulations. Current work
+                centers on neural operators (DeepONet, GINO, PI-GANO, and
+                Transolver) and JEPA-style geometry-generalizing
+                representations for 2D and 3D thermo-fluid field reconstruction
+                and surrogates. Related topics include graph neural networks
+                for solver convergence acceleration on unstructured meshes,
+                deep-learned finite elements, surrogate models, and deep
+                reinforcement learning for design optimization. By reducing
+                simulation cost, these methods keep iterative design and
+                control optimization loops tractable.
               </p>
             </div>
           </li>

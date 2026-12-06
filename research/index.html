@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research &middot; Younghwan Joo</title>
-  <meta name="description" content="Research on codesign of energy systems: AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta name="description" content="Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid topology optimization and digital twins, and neural operators for engineering simulation.">
   <link rel="canonical" href="https://yhjoo-kier.github.io/research/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <meta property="og:site_name" content="Younghwan Joo">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research · Younghwan Joo">
-  <meta property="og:description" content="Research on codesign of energy systems: AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta property="og:description" content="Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid topology optimization and digital twins, and neural operators for engineering simulation.">
   <meta property="og:url" content="https://yhjoo-kier.github.io/research/">
   <meta property="og:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Research · Younghwan Joo">
-  <meta name="twitter:description" content="Research on codesign of energy systems: AI-driven industrial energy control, codesign of thermal-fluid systems, and AI/ML for engineering simulation.">
+  <meta name="twitter:description" content="Research on codesign of energy systems: three-layer AI supervisory control, thermal-fluid topology optimization and digital twins, and neural operators for engineering simulation.">
   <meta name="twitter:image" content="https://yhjoo-kier.github.io/assets/og-card.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,58 +77,63 @@
       <div>
         <h2>AI-driven industrial energy control</h2>
         <p>
-          This is currently the primary focus of my research. Most industrial
+          This is the primary focus of my current research. Most industrial
           facilities, including manufacturing lines, battery dry rooms, and
-          large HVAC plants, still rely on low-level controllers and fixed
-          operating rules built around hardware installed years earlier. This
-          work addresses supervisory control across three layers, from PID and
-          model-predictive control (MPC) to LLM-based agents, with each layer
-          taking on operating decisions that the layer below cannot handle.
+          large HVAC plants, still rely on low-level programmable logic
+          controllers (PLCs) and fixed operating rules built around legacy
+          hardware. To bring supervisory reasoning to live equipment without
+          compromising safety, this work separates plant operation into three
+          layers: execution and protection on the plant floor, physics-based
+          verification and domain knowledge in the middle, and LLM-based
+          supervisory control at the top.
         </p>
 
         <div class="ladder">
           <div class="rung rung-1">
-            <p class="rung-tag">Step 01 &middot; Reactive</p>
-            <h3 class="rung-name">PID</h3>
+            <p class="rung-tag">Layer 01</p>
+            <h3 class="rung-name">Plant &amp; Guard</h3>
             <p>
-              PID control is inexpensive, reliable, and standard on the plant
-              floor. It does not anticipate future loads or handle constraints
-              explicitly, but operators trust it and it remains the practical
-              baseline.
+              Field PLCs and PID loops execute actuator commands on the plant
+              floor, supplemented where needed by feedforward and learned
+              residual terms (PID-FF with AI residual). A deterministic safety
+              guard checks every command and enforces hard physical and
+              operating constraints before actuation.
             </p>
           </div>
           <div class="rung rung-2">
-            <p class="rung-tag">Step 02 &middot; Predictive</p>
-            <h3 class="rung-name">MPC</h3>
+            <p class="rung-tag">Layer 02</p>
+            <h3 class="rung-name">Physics &amp; Ontology</h3>
             <p>
-              Model-predictive control anticipates load changes and enforces
-              operating constraints explicitly. Its performance depends on
-              model accuracy; in a field-calibrated digital-twin study of a
-              desiccant-rotor HVAC system, MPC reduced energy consumption by
-              approximately 20%.
+              Field-calibrated, physics-based digital twins evaluate candidate
+              operating actions through what-if simulation before deployment. A
+              narrow, deep plant ontology structures equipment relationships,
+              sensor signals, causal derived quantities, and energy KPIs for
+              the reasoning layer.
             </p>
           </div>
           <div class="rung rung-3">
-            <p class="rung-tag">Step 03 &middot; Reasoning</p>
-            <h3 class="rung-name">AI agent</h3>
+            <p class="rung-tag">Layer 03</p>
+            <h3 class="rung-name">Supervisory Agent</h3>
             <p>
-              An LLM-based agent reads plant documentation, interprets sensor
-              data, and coordinates PID and MPC controllers. Hard physical
-              constraints remain enforced at those lower layers, while the
-              agent handles supervisory decisions that typically require an
-              experienced engineer.
+              An LLM-based supervisory agent reads plant documentation, sensor
+              streams, and ontology entries to select operating setpoints.
+              Every proposed action passes through digital-twin verification
+              and the deterministic safety guard before reaching the plant
+              PLCs.
             </p>
           </div>
         </div>
 
         <p>
-          The main engineering challenge is connecting large language models
-          to physical PLC infrastructure. A domain ontology provides a
-          structured representation of plant equipment, signals, and operating
-          constraints, while real-time TCP / UDP communication interfaces let
-          the agent read measurements and send commands to the PLCs that drive
-          plant actuators. The objective is auditable, constraint-aware
-          supervisory control for real production lines.
+          Connecting language models to physical equipment requires both
+          reliable communication and repeatable model construction. Real-time
+          TCP / UDP interfaces link the supervisory agent to plant PLCs, and
+          control strategies are verified on experimental facilities, including
+          a desiccant-based low-humidity air-handling test plant and a
+          hardware-in-the-loop simulation (HILS) thermal-fluid loop. To reduce
+          the manual effort of building plant simulators, this work also
+          develops automated generation of experimentally calibrated digital
+          twins from declarative topology specifications.
         </p>
 
         <p>
@@ -141,10 +146,12 @@
         </p>
 
         <p class="muted">
-          <strong>Keywords:</strong> LLM agents &middot; MPC &middot; PID
-          &middot; ontologies &middot; TCP / UDP &middot; PLC &middot; battery
-          manufacturing &middot; industrial HVAC &middot; electrode drying
-          &middot; steel casting &middot; energy KPIs.
+          <strong>Keywords:</strong> LLM supervisory agents &middot;
+          deterministic safety guard &middot; domain ontology &middot;
+          physics-based digital twin &middot; declarative specifications
+          &middot; PID-FF &middot; PLC &middot; TCP / UDP &middot; HILS
+          &middot; low-humidity HVAC &middot; electrode drying &middot; energy
+          KPIs.
         </p>
       </div>
     </div>
@@ -159,39 +166,48 @@
           Work on thermal-fluid systems spans both component design and
           plant-level operation. At the component level, topology optimization
           is used to design heat sinks, heat exchangers, and thermal
-          insulators under multi-physics constraints such as natural and
+          insulators under multi-physics constraints including natural and
           forced convection, conjugate heat transfer, and
-          thermal&ndash;structural coupling. This work continues primarily
-          through student supervision, with current topics including aerogel
-          heat sinks, dual-fluid printed-circuit heat exchangers, and
-          thermoelectric modules with phase-change buffers.
+          thermal&ndash;structural coupling. Alongside earlier studies on
+          aerogel heat sinks, dual-fluid printed-circuit heat exchangers, and
+          thermoelectric modules with phase-change buffers, current work uses
+          open-source solvers, specifically moving morphable components (MMC)
+          in FEniCSx / DOLFINx and level-set optimization in OpenFOAM. Active
+          component topics include antifouling heat-exchange surfaces,
+          omnidirectional air-cooled condensers modeled with representative
+          elementary volume (REV) formulations for natural cold harvesting,
+          and boiling cold plates for GPU thermal management.
         </p>
 
         <p>
           At the plant level, equipment geometry is evaluated together with
-          the operating policy that runs it. A field-calibrated, physics-based
-          digital twin connects hardware and control by combining Simulink and
-          Modelica plant models, CFD-derived reduced-order models, and
-          multiscale process couplings. Because the twin responds to changes
-          in both geometry and supervisory policy, hardware modifications and
-          control updates can be compared on the same physical basis. Current
-          examples include the desiccant-rotor HVAC twin and the multiscale
-          electrode-drying model.
+          the operating policy that runs it. Field-calibrated, hybrid
+          (gray-box) digital twins pair physics-based plant models in Simulink
+          and Modelica with CFD-derived reduced-order models, multiscale
+          process couplings, and data-driven residual or level corrections.
+          Because these twins respond to changes in both hardware geometry and
+          supervisory policy, physical design modifications and control
+          updates can be compared on the same thermodynamic basis.
+          Applications include seasonal cold thermal energy storage with
+          separate-type heat pipes, desiccant-based industrial HVAC, and
+          multiscale battery electrode drying.
         </p>
 
         <p>
-          Ongoing work applies this approach to electrode-drying lines, where
-          transient model switching in the digital twin supports both
-          dryer-zone redesign and drying-schedule control, and to
-          topology-optimized heat exchangers whose channel layouts are
-          designed jointly with their operating policies.
+          Ongoing codesign studies apply this formulation to electrode-drying
+          lines, where transient model switching supports joint dryer-zone
+          design and drying-schedule control, and to fabricated thermal-fluid
+          specimens tested on a hardware-in-the-loop simulation (HILS) loop so
+          that channel geometry and control policy are optimized and verified
+          together.
         </p>
 
         <p class="muted">
-          <strong>Keywords:</strong> topology optimization &middot; heat sinks
-          &middot; heat exchangers &middot; thermal insulators &middot; natural
-          and forced convection &middot; digital twin &middot; Simulink &middot;
-          Modelica &middot; reduced-order modeling &middot; codesign.
+          <strong>Keywords:</strong> topology optimization &middot; FEniCSx /
+          DOLFINx &middot; MMC &middot; OpenFOAM level-set &middot;
+          antifouling surfaces &middot; REV air-cooled condensers &middot; GPU
+          boiling cold plates &middot; gray-box digital twin &middot; seasonal
+          cold thermal energy storage &middot; HILS codesign.
         </p>
       </div>
     </div>
@@ -203,26 +219,33 @@
       <div>
         <h2>AI / ML for engineering simulation</h2>
         <p>
-          Research in this area focuses on machine-learning methods that
-          accelerate or replace conventional engineering simulations. Specific
-          topics include graph neural networks for accelerating the
-          convergence of iterative topology-optimization solvers on
-          unstructured meshes, deep-learned finite elements with learned shape
-          functions, surrogate models for costly multi-physics analyses, and
-          deep reinforcement learning for searching large design spaces.
+          Research in this area develops machine-learning methods that
+          accelerate or replace conventional multi-physics simulations.
+          Current work centers on neural operators for 2D and 3D thermo-fluid
+          field reconstruction and surrogate modeling across varying
+          geometries and boundary conditions, including DeepONet,
+          geometry-informed neural operators (GINO), physics-informed
+          geometry-aware neural operators (PI-GANO), Transolver, and
+          joint-embedding predictive architecture (JEPA)-style representations.
         </p>
         <p>
-          Current work focuses on models that generalize across geometries and
-          boundary conditions. These methods support the control and
-          thermal-fluid studies above by supplying fast surrogates and
-          accelerated iterative solvers when direct first-principles
-          simulations are too expensive to run inside optimization loops.
+          Alongside operator learning, this work studies graph neural networks
+          for accelerating the convergence of iterative topology-optimization
+          solvers on unstructured meshes, deep-learned finite elements with
+          learned shape functions, multi-physics surrogate models, and deep
+          reinforcement learning for searching large design spaces. By
+          lowering simulation cost while maintaining generalization across
+          domain shapes and operating conditions, these methods keep iterative
+          design and supervisory control loops tractable when direct
+          first-principles simulations are too slow.
         </p>
 
         <p class="muted">
-          <strong>Keywords:</strong> graph neural networks &middot; deep-learned
-          finite elements &middot; surrogate modeling &middot; deep
-          reinforcement learning &middot; convergence acceleration.
+          <strong>Keywords:</strong> neural operators &middot; DeepONet
+          &middot; GINO &middot; PI-GANO &middot; Transolver &middot; JEPA
+          representations &middot; 2D / 3D field reconstruction &middot; graph
+          neural networks &middot; deep-learned finite elements &middot;
+          surrogate modeling &middot; deep reinforcement learning.
         </p>
 
         <hr class="divider">
